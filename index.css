@@ -90,8 +90,8 @@ img, video {
   flex-wrap: wrap;
   gap: 4px 10px;
   color: #f3f4f6;
-  font-size: 1.125rem;
-  font-weight: 300;
+  font-size: 1.25rem;
+  font-weight: 400;
   line-height: 1.35;
   letter-spacing: 0.05em;
   text-decoration: none;
@@ -666,7 +666,7 @@ img, video {
 }
 
 /* ** same treatment as intro__link in the old site */
-.media__paragraph a, .ai__paragraph a, .project__link {
+.media__paragraph a, .media__list a, .modal__paragraph a, .modal__list a, .ai__paragraph a, .project__description a, .project__link {
   color: #e5e7eb;
   font-weight: 500;
   text-decoration: none;
@@ -675,12 +675,27 @@ img, video {
   transition: color 180ms ease, border-color 180ms ease;
 }
 
-.media__paragraph a:hover, .ai__paragraph a:hover, .project__link:hover {
+/* UI/UX prototype descriptions: a text underline instead of a border, so it can sit closer to the text */
+.project__description a {
+  padding-bottom: 0;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 1px; /* distance between the text and the underline */
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.project__description a:hover {
+  text-decoration-color: #ffffff;
+}
+
+.media__paragraph a:hover, .media__list a:hover, .modal__paragraph a:hover, .modal__list a:hover, .ai__paragraph a:hover, .project__description a:hover, .project__link:hover {
   color: #ffffff;
   border-color: #ffffff;
 }
 
-.media__paragraph a:focus-visible, .ai__paragraph a:focus-visible, .project__link:focus-visible {
+.media__paragraph a:focus-visible, .media__list a:focus-visible, .modal__paragraph a:focus-visible, .modal__list a:focus-visible, .ai__paragraph a:focus-visible, .project__description a:focus-visible, .project__link:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 4px;
   border-radius: 2px;
@@ -894,6 +909,80 @@ img, video {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+/* short description under a prototype link */
+.project__description {
+  font-size: 0.9rem;
+  max-width: 820px; /* same line length as the paragraph above the list */
+  margin-top: 4px;
+  line-height: 1.7;
+}
+
+/* without JavaScript every description shows, so leave more space between the links */
+html:not(.js) .project__list:has(.project__description) {
+  gap: 16px;
+}
+
+/* +/− button, then the prototype link. A long link name wraps beside the button instead of dropping under it */
+.project__heading {
+  display: flex;
+  align-items: baseline;
+  column-gap: 4px;
+}
+
+.project__toggle {
+  display: none; /* only shown when JavaScript can open and close the descriptions */
+}
+
+.js .project__toggle {
+  min-width: 20px; /* bigger than the + itself, so it's still easy to tap */
+  min-height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start; /* + lines up with the left edge of the text above */
+  padding: 0;
+  color: #a1a1aa;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.js .project__toggle:hover, .project__toggle[aria-expanded="true"] {
+  color: #e5e7eb;
+}
+
+.project__toggle:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* closed description: no height, faded out, and skipped by keyboard and screen readers */
+.js .project__details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.js .project__details.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 0.3s ease, opacity 0.3s ease, visibility 0s;
+}
+
+.project__details-inner {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .project__note {
@@ -1139,6 +1228,64 @@ img, video {
   color: #e5e7eb;
   font-size: 0.9rem; /* same as the work card text */
   line-height: 1.7;
+}
+
+.modal__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* "Extras" modal: tabs in the header, one panel showing at a time */
+.modal__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+}
+
+.modal__tab {
+  min-height: 44px;
+  padding: 0;
+  color: #a1a1aa;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.modal__tab:hover {
+  color: #ffffff;
+}
+
+.modal__tab[aria-selected="true"] {
+  color: #f9fafb;
+  border-color: #f9fafb;
+}
+
+.modal__tab:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.modal__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.modal__panel[hidden] {
+  display: none;
+}
+
+.modal__panel:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 6px;
+  border-radius: 4px;
 }
 
 /* short lines instead of bullet points */

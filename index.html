@@ -44,13 +44,17 @@
         <span class="nav__divider" aria-hidden="true">/</span>
         <a href="#work" class="nav__button">Work</a>
         <span class="nav__divider" aria-hidden="true">/</span>
-        <a href="#projects" class="nav__button">Projects</a>
-        <span class="nav__divider" aria-hidden="true">/</span>
+        <a href="#prototypes" class="nav__button">Design Prototypes</a>
+        <!-- <span class="nav__divider" aria-hidden="true">/</span> -->
+        <!-- <a href="#projects" class="nav__button">Projects</a> -->
+        <!-- <span class="nav__divider" aria-hidden="true">/</span> -->
+        <!-- <a href="#extras" class="nav__button" data-extras-open>Extras</a> -->
+        <!-- <span class="nav__divider" aria-hidden="true">/</span> -->
         <!-- <a href="#resume" class="nav__button">Resume</a>
         <span class="nav__divider" aria-hidden="true">/</span> -->
         <!-- <a href="#ai" class="nav__button">AI</a>
         <span class="nav__divider" aria-hidden="true">/</span> -->
-        <a href="#contact" class="nav__button">Contact</a>
+        <!-- <a href="#contact" class="nav__button">Contact</a> -->
       </nav>
     </div>
   </header>
@@ -301,44 +305,87 @@
       </div>
     </section>
 
-    <!-- experiments and personal projects -->
-    <section id="projects" class="section__wrapper">
-      <h2 class="section__title">Experiments and Personal Projects</h2>
-
-      <!-- prototypes -->
-      <div id="prototypes" class="project__wrapper">
-        <h3 class="section__subtitle">UI/UX Prototypes</h3>
-        <div class="project__note">
-          <p class="media__paragraph">
-            These kinds of interactive design prototypes are built to refine how an app or a new feature could look and function. They can be shared to gauge interest (market validation) or used as design references by developers.
-            <!-- These help with visualising and refining an app's design, especially when it comes to its user experience.  -->
-            <!-- Founders can share them with potential users to gauge interest, record demo videos to use in pitches to prospective investors, or use them for market validation (e.g. ad campaigns/social media content), all before spending on a development team. -->
-          </p>
-        </div>
-        <ul class="project__list">
-          <li>
-            <!-- published prototype link -->
-            <a href="https://subjectiverealityy.github.io/expenses-tracker/" class="project__link" target="_blank" rel="noopener noreferrer">
-              Expenses Tracker
+    <!-- ui/ux prototypes -->
+    <section id="prototypes" class="section__wrapper">
+      <h2 class="section__title">UI/UX Prototypes</h2>
+      <div class="project__note">
+        <p class="media__paragraph">
+          These kinds of interactive design prototypes are built to refine how an app or a new feature could look and function. They can be shared to gauge interest (market validation) or used as design references by developers.
+          <!-- These help with visualising and refining an app's design, especially when it comes to its user experience.  -->
+          <!-- Founders can share them with potential users to gauge interest, record demo videos to use in pitches to prospective investors, or use them for market validation (e.g. ad campaigns/social media content), all before spending on a development team. -->
+          <!-- These interactive prototypes help founders and product teams visualise applications before deciding whether to build them (development costs are a big deal). These prototypes can be used to refine an application's design (especially in the area of user experience design) can be used in anything from testing with potential users to using in marketing to market validation.  -->
+          <!-- creating highly functional design prototypes for complex apps that can serve as demos and help founders and product teams refine user experience and/or test with potential users before deciding whether to hire developers and build the application. -->
+          <!-- there's also another side of AI-assisted workflows which I enjoy - and that's creating detailed design prototypes using Claude.ai's Artifacts feature. -->
+          <!-- design takes time - but now, I can create highly functional design prototypes over the course of several days or weeks.  -->
+          <!-- These can serve as demos to test with potential users and their designs and functionality can be updated with detailed prompts to refine the user experience of the prototypes. These interactive prototypes help founders and product teams visualise applications before deciding whether to hire developers to build the application. The AI can also provide useful suggestions on database design, codebase architecture, state values and their management -->
+          <!-- These can serve as demos to test with potential users and their designs and functionality can be updated with detailed prompts to refine the user experience of the prototypes. These interactive prototypes help founders and product teams visualise applications before deciding whether to hire developers to build the application. The AI can also provide useful suggestions on database design, codebase architecture, state values and their management -->
+          <!-- creating highly functional design prototypes for complex apps that can serve as demos and help founders and product teams refine user experience and/or test with potential users before deciding whether to hire developers and build the application. -->
+          <!-- I use AI in my design workflow when designing UI/UX prototypes. These prototypes can be used to refine an application's design (especially in the area of user experience design). Use Cases: They can be shared with potential users to gauge their interest in the idea, presented as an app demo in a pitch deck to potential investors, used in market validation advertisements, and more - all before deciding whether to spend time and resources on a development team that will build the application. -->
+          <!-- Example of a UI/UX prototype I built to decide on visuals and a user flow -->
+          <!-- I also use AI in my design workflow. These interactive prototypes help founders and product teams visualise applications before deciding whether to build them (development costs are a big deal). These prototypes can be used to refine an application's design (especially in the area of user experience design) can be used in anything from testing with potential users to using in marketing to market validation. -->
+        </p>
+      </div>
+      <ul class="project__list">
+        <li>
+          <!-- published prototype link -->
+          <div class="project__heading">
+            <button type="button" class="project__toggle" aria-expanded="false" aria-controls="prototype-ledgers" data-project-toggle>
+              <span class="project__toggle-label" aria-hidden="true">+</span>
+              <span class="visually-hidden">Read more about Income and Expenses Ledgers</span>
+            </button>
+            <a href="https://subjectiverealityy.github.io/tracker-app/" class="project__link" target="_blank" rel="noopener noreferrer">
+              Income and Expenses Ledgers
               <i class="fa-solid fa-arrow-up-right-from-square project__link-icon" aria-hidden="true"></i>
             </a>
-          </li>
-          <li>
-            <!-- published prototype link -->
+          </div>
+          <div class="project__details" id="prototype-ledgers">
+            <div class="project__details-inner">
+              <p class="project__description">Ledgerly lets users record income and expenses separately, in ledgers that they can switch between. It is an improvement on <a href="https://subjectiverealityy.github.io/expenses-tracker/" target="_blank" rel="noopener noreferrer">version 1</a> and more closely matches the intended application's behaviour (this UI/UX prototype features intro screens, an interactive walkthrough, simulated user authentication (signup & login); and also supports multiple currencies per ledger, up to 3 linked emails, navigation through past entries, and downloading ledger data for independent analysis). I use this app myself to record real transactions, and I carry out usability tests (where I watch how other people use the application) - these have helped me find new avenues for improvement as I continue to iterate on its design. This prototype will serve as a base for developing the full application.</p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <!-- published prototype link -->
+          <div class="project__heading">
+            <button type="button" class="project__toggle" aria-expanded="false" aria-controls="prototype-who-owes-me" data-project-toggle>
+              <span class="project__toggle-label" aria-hidden="true">+</span>
+              <span class="visually-hidden">Read more about Outstanding Payments Tracker</span>
+            </button>
             <a href="https://subjectiverealityy.github.io/outstanding-payments-tracker/" class="project__link" target="_blank" rel="noopener noreferrer">
               Outstanding Payments Tracker
               <i class="fa-solid fa-arrow-up-right-from-square project__link-icon" aria-hidden="true"></i>
             </a>
-          </li>
-          <li>
-            <!-- published prototype link -->
-            <a href="https://subjectiverealityy.github.io/catalogue-builder/" class="project__link" target="_blank" rel="noopener noreferrer">
-              Order Catalogue Builder
+          </div>
+          <div class="project__details" id="prototype-who-owes-me">
+            <div class="project__details-inner">
+              <p class="project__description">Sellers lose money each time they forget that they are being owed, or each time they forget the contact details of the people they are meant to follow up with. Who Owes Me was designed for business owners that frequently accept pre-orders, part-payments and payments in installments. Users can record completed sales, see which customers still owe them money, and send templated WhatsApp reminders to them.  The aim is to help entrepreneurs like my ex-roommate - she ran a pre-order based business while we were roommates in the university and once shared that there were discrepancies between her predicted revenue and actual revenue with no certainty about where the money was lost.</p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <!-- published prototype link -->
+          <div class="project__heading">
+            <button type="button" class="project__toggle" aria-expanded="false" aria-controls="prototype-catalogue" data-project-toggle>
+              <span class="project__toggle-label" aria-hidden="true">+</span>
+              <span class="visually-hidden">Read more about Catalogue Website Demo</span>
+            </button>
+            <a href="https://tapandorder-co.github.io/examples/" class="project__link" target="_blank" rel="noopener noreferrer">
+              Catalogue Website Demo
               <i class="fa-solid fa-arrow-up-right-from-square project__link-icon" aria-hidden="true"></i>
             </a>
-          </li>
-        </ul>
-      </div>
+          </div>
+          <div class="project__details" id="prototype-catalogue">
+            <div class="project__details-inner">
+              <p class="project__description">An interactive demo that showcases 3 example websites to potential clients of 'Tap&Order' - a business which helps sellers put their offers in a personalised website that lets visitors add items to their cart and send full orders to the seller’s WhatsApp number in a pre-filled message containing the items in their order, quantities, prices, totals and additional information. There have been completely different UI/UX directions for this idea: the first involved editing the website's content in a spreadsheet-like interface, the second and third involved making changes to the website via a separate editing interface, and the <a href="https://subjectiverealityy.github.io/catalogue-builder/" target="_blank" rel="noopener noreferrer">fourth</a> let users edit their website content directly - all four had website previews. I now offer it as a web service via 'Tap&Order'.</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- experiments and personal projects -->
+    <section id="projects" class="section__wrapper">
+      <h2 class="section__title">Experiments and Personal Projects</h2>
 
       <!-- image to website -->
       <div class="project__wrapper">
@@ -444,7 +491,7 @@
         <div class="media__image">
           <img
             src="https://res.cloudinary.com/dp1eobk1g/image/upload/v1791641473/achievement-1_oa3kty.png"
-            alt="Certificate in Advanced React from Scrimba awarded to Ogechukwu Onuora"
+            alt="Certificate in Advanced React from Scrimba awarded to Ogechukwu Onuora for completing all lessons in the course"
             loading="lazy" draggable="false"
           />
         </div>
@@ -541,6 +588,81 @@
     </div>
   </dialog>
 
+  <!-- "Extras" modal, opens at /#extras on the Learning Resources tab -->
+  <dialog id="extras-modal" class="modal" aria-label="Learning resources, fun facts and contact">
+    <div class="modal__header">
+      <div class="modal__tabs" role="tablist" aria-label="Sections">
+        <button type="button" class="modal__tab" role="tab" id="extras-tab-resources" aria-controls="extras-panel-resources" aria-selected="true">Learning Resources</button>
+        <button type="button" class="modal__tab" role="tab" id="extras-tab-facts" aria-controls="extras-panel-facts" aria-selected="false" tabindex="-1">Fun Facts</button>
+        <button type="button" class="modal__tab" role="tab" id="extras-tab-contact" aria-controls="extras-panel-contact" aria-selected="false" tabindex="-1">Contact</button>
+      </div>
+      <button type="button" class="modal__close" aria-label="Close">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="modal__body">
+
+      <div class="modal__panel" role="tabpanel" id="extras-panel-resources" aria-labelledby="extras-tab-resources" tabindex="0">
+        <ul class="modal__list">
+          <li><a href="https://scrimba.com/" target="_blank" rel="noopener noreferrer">Scrimba</a></li>
+          <li><a href="https://codewars.com/" target="_blank" rel="noopener noreferrer">Codewars</a></li>
+          <!-- TODO: add the link to Frontend Mentor's GitHub guide -->
+          <li>Frontend Mentor - guide to using GitHub</li>
+          <li><a href="https://youtu.be/Xm4BObh4MhI?si=Rizf-ufh_xzO047N" target="_blank" rel="noopener noreferrer">12 hour Youtube Coding Bootcamp</a> - Ania Kubow</li>
+          <li><a href="https://internetingishard.netlify.app/" target="_blank" rel="noopener noreferrer">Interneting Is Hard web development tutorials</a> - Oliver James</li>
+          <li><a href="https://jadjoubran.io/" target="_blank" rel="noopener noreferrer">(i) Learn Programming (ii) Learn JavaScript (iii) React Tutorial</a> - Jad Joubran</li>
+          <li><a href="https://nextjs.org/learn/react-foundations" target="_blank" rel="noopener noreferrer">React Foundations Course</a> - Next.js</li>
+          <li><a href="https://nextjs.org/learn/dashboard-app" target="_blank" rel="noopener noreferrer">Next.js App Router Course</a> - Next.js</li>
+          <li><a href="https://nextjs.org/docs/app/getting-started" target="_blank" rel="noopener noreferrer">Next.js Tutorial</a> - Next.js</li>
+          <li><a href="https://react.dev/learn" target="_blank" rel="noopener noreferrer">React Tutorial</a> - React</li>
+          <li><a href="https://developer.mozilla.org/en-US/" target="_blank" rel="noopener noreferrer">MDN Documentation</a> - MDN</li>
+        </ul>
+      </div>
+
+      <div class="modal__panel" role="tabpanel" id="extras-panel-facts" aria-labelledby="extras-tab-facts" tabindex="0" hidden>
+        <ul class="modal__list">
+          <li>I have designed buildings - my first degree is in Architecture.</li>
+          <li>I have grown a TikTok account to over 1m views in under 28 days - it was for a popular reality show called BBN. The account (editsbyjoy_) was at almost 900 followers with a most-watched video of over 100k views and has since been taken down</li>
+          <li>I have worked as an administrative assistant and an executive real estate assistant.</li>
+          <li>I attended DevFest Uyo, a Google Developer Groups event, with Ndara.ai in 2025, I attended WeTech, Africa Workforce Summit and volunteered at Africa Technology Expo in 2026.</li>
+          <li>A collection of websites that I had developed and deployed and my ability to write semantic HTML and CSS from memory, and my friend, Segun's recommendation, helped me land my first frontend development role.</li>
+          <li>During my national service year, I was appointed General Secretary for my CDS (Community Development Service) group under the NYSC scheme. My group was the SDG (Sustainable Development Goals) CDS group at Uyo.</li>
+          <li>Presented a web development group project to the State Co-Ordinator for NYSC, and also voluntarily taught group memebrs web development fundamentals as we built the project</li>
+          <li>I finished with the second-best score in the frontend development track of a course I enrolled in out of over 200 other participants. (link)</li>
+          <li>'Voted as group leader for a grouped capstone project (a Currency Converter application), presented it to the reviewer, served as the codebase maintainer, and contributed to design and development. Our submission was a candidate for 'Outstanding Capstone Project'.
+            For a grouped capstone project in a frontend development course I enrolled in, I was voted as group leader by group members, presented our project to the reviewer during a Google Meet call, served as the codebase maintainer, and contributed to design and development. Our submission was a candidate for 'Outstanding Capstone Project' and our grading contributed to me getting the second-Best Score out of over 200 participants in the Frontend Development Track of the course.
+          </li>
+          <li>
+            I designed the UI above in Figma when my capstone project group for a course was tasked to build a Currency Converter application. I was voted Group Leader by my teammates over one of our calls and helped with development and design tasks, and managing code contributions. I also created a document to remind everyone of the tasks we had left and directing the newer developers on how to use GitHub (<a href="https://www.are.na/block/47211153">link</a>), and presented out project to a reviewer on a Google Meet call. The deadline ended up being moved up by two days but we were able to submit something with a d that was a candidate for Outstanding Capstone project. The deadline was moved up by two days and we found out less than 6 hours to when we had to present but we made it work and had good reviews when I presented our project to the reviewer (it was also a candidate for Outstanding Capstone project).</li>
+          <li>Open source: Resolved a typo in the Expo blog. I still find ir cool enough to include here because I was excir=ted and followed their standards and read through their contribution guidelines...link</li>
+        </ul>
+      </div>
+
+      <div class="modal__panel" role="tabpanel" id="extras-panel-contact" aria-labelledby="extras-tab-contact" tabindex="0" hidden>
+        <div class="modal__group">
+          <h3 class="modal__label">Email</h3>
+          <button type="button" class="socials__email" data-copy-email title="Copy email">
+            <span>oge.o.onuora@gmail.com</span>
+            <span class="visually-hidden">(copy email address)</span>
+          </button>
+        </div>
+        <div class="modal__group">
+          <h3 class="modal__label">WhatsApp</h3>
+          <p class="modal__paragraph"><a href="https://wa.me/2348064640002" target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a></p>
+        </div>
+        <div class="modal__group">
+          <h3 class="modal__label">LinkedIn</h3>
+          <p class="modal__paragraph"><a href="https://www.linkedin.com/in/ogechukwu-onuora" target="_blank" rel="noopener noreferrer">ogechukwu-onuora</a></p>
+        </div>
+        <div class="modal__group">
+          <h3 class="modal__label">GitHub</h3>
+          <p class="modal__paragraph"><a href="https://github.com/subjectiverealityy" target="_blank" rel="noopener noreferrer">subjectiverealityy</a></p>
+        </div>
+      </div>
+
+    </div>
+  </dialog>
+
   <!-- full screen image viewer, opens when an image is clicked -->
   <dialog id="lightbox" class="lightbox" aria-label="Full screen image">
     <button type="button" class="modal__close lightbox__close" aria-label="Close">
@@ -551,3 +673,83 @@
 
 </body>
 </html>
+
+<!-- Fun Facts
+I have designed buildings - my first degree is in Architecture.
+I have grown a TikTok account to over 1m views in under 28 days - it was for a popular reality show called BBN. The account (editsbyjoy_) was at almost 900 followers with a most-watched video of over 100k views and has since been taken down
+I have worked as an administrative assistant and an executive real estate assistant.
+I attended DevFest Uyo, a Google Developer Groups event, with Ndara.ai in 2025, I attended WeTech, Africa Workforce Summit and volunteered at Africa Technology Expo in 2026.
+A collection of websites that I had developed and deployed and my ability to write semantic HTML and CSS from memory, and my friend, Segun's recommendation, helped me land my first frontend development role.
+During my national service year, I was appointed General Secretary for my CDS (Community Development Service) group under the NYSC scheme. My group was the SDG (Sustainable Development Goals) CDS group at Uyo.
+Presented a web development group project to the State Co-Ordinator for NYSC, and also voluntarily taught group memebrs web development fundamentals as we built the project
+I finished with the second-best score in the frontend development track of a course I enrolled in out of over 200 other participants. (link)
+'Voted as group leader for a grouped capstone project (a Currency Converter application), presented it to the reviewer, served as the codebase maintainer, and contributed to design and development. Our submission was a candidate for 'Outstanding Capstone Project'. For a grouped capstone project in a frontend development course I enrolled in, I was voted as group leader by group members, presented our project to the reviewer during a Google Meet call, served as the codebase maintainer, and contributed to design and development. Our submission was a candidate for 'Outstanding Capstone Project' and our grading contributed to me getting the second-Best Score out of over 200 participants in the Frontend Development Track of the course.
+I designed the UI above in Figma when my capstone project group for a course was tasked to build a Currency Converter application. I was voted Group Leader by my teammates over one of our calls and helped with development and design tasks, and managing code contributions. I also created a document to remind everyone of the tasks we had left and directing the newer developers on how to use GitHub (link), and presented out project to a reviewer on a Google Meet call. The deadline ended up being moved up by two days but we were able to submit something with a d that was a candidate for Outstanding Capstone project. The deadline was moved up by two days and we found out less than 6 hours to when we had to present but we made it work and had good reviews when I presented our project to the reviewer (it was also a candidate for Outstanding Capstone project).
+Open source: Resolved a typo in the Expo blog. I still find ir cool enough to include here because I was excir=ted and followed their standards and read through their contribution guidelines...link
+Learning Resources I Recommend
+Scrimba
+Codewars
+Frontend Mentor - guide to using GitHub
+12 hour Youtube Coding Bootcamp - Ania Kubow
+Interneting Is Hard web development tutorials - Oliver James
+(i) Learn Programming (ii) Learn JavaScript (iii) React Tutorial - Jad Joubran
+React Foundations Course - Next.js
+Next.js App Router Course - Next.js
+Next.js Tutorial - Next.js
+React Tutorial - React
+MDN Documentation - MDN -->
+
+    <!-- I once spoke with the CTO on the business side of the product in the early days of working at Ndara.ai. Surpisingly, he set up a meeting for me to present my ideas directly to the CEO - suggestions on how the product could be developed over time. I prepared a written document to accompany the presentation. Mid-meeting, the CEO invited the founder and they both listened to what I had to say. It was one of the earliest expressions of the part of me that enjoys product design in my frontend development work. -->
+    <!-- customer relationship management and inventory management platform -->
+    <!-- Website design and development for Zorevia Limited - It includes mobile app screens that I designed for the company, and lets visitors submit their email to join a watilist. -->
+    <!-- We are a two-person development team that split responsibilities to work on a social media platform. My colleague is a full-stack developer that sends detailed API documentation for every new set of endpoints that he creates. I build the accompanying webpages following UI designs provided by the founder. -->
+    <!-- demo video of a user authentication flow test that he did. Since then, we have also implemented a landing page, application page, dashboard homepage, an admin role that can review and make decisions on applications, and real-time notifications. -->
+    <!-- digitty tech - I built pages and modals for user login, managing team members, finalising sales, viewing sales receipt details, initiating returns, and more. We passed mock data through the application to test user interactions and that data objects were being passed correctly. This was done in preparation for displaying persistent data from the database, but we did not handle API integration.  -->
+
+
+
+
+
+<!-- [i] Expenses Tracker that lets users record expenses quickly in categories that they can switch between, with intuitive ways of viewing past entries and/or exporting data for analysis, offline support, and multi-currency support (https://subjectiverealityy.github.io/expenses-tracker/)  I perform usability tests with people I know to test the things that are not immediately understandable - and I myself, have been using the app in a deployed version that uses local storage, and making design changes to the frontend-only demo.  I will keep doing this until it is ready to develop fully and share with the world. https://subjectiverealityy.github.io/tracker-app/ Expenses Tracker that lets users record expenses quickly in categories that they can switch between, with intuitive ways of viewing past entries and/or exporting data for independent analysis, offline support, and multi-currency support 
+
+[ii] Outstanding Payments Tracker that helps users keep track of customers’ outstanding balances, send WhatsApp reminders with pre-filled information, and record sales and tips (https://subjectiverealityy.github.io/outstanding-payments-tracker/) 
+
+[iii] Order Catalogue Builder which generates a customer-facing catalogue website from information provided by the seller, so that customers can add items to their order and send a pre-filled message containing order information (items, quantity, prices, and total) to the seller's WhatsApp number (https://subjectiverealityy.github.io/catalogue-builder/)
+
+https://subjectiverealityy.github.io/outstanding-payments-tracker/ - That is a detailed UI/UX Prototype for an Outstanding Payments tracker. It is special because I got the idea for it during a Hackathon where I was paired with strangers. It was built to help people like my roommate in my final year of university whose business was pre-order based and complained about discrepancies in their predicted and actual revenue. Sellers lose money every day because they forget who to follow up with. Who Owes Me was built for business owners that frequently accept pre-orders, part-payments and payments in installments. Sellers can also send WhatsApp reminders with pre-filled information and record completed sales and tips. This UI/UX prototype is in its late design stage - there are still updates to be made around the wording and the functionality in some areas of the prototype.
+
+Ledgerly, an app that helps people stay on top of their spending and revenue, and lets users record entries quickly in ledgers that they can switch between. The <a href="https://subjectiverealityy.github.io/tracker-app/">latest version</a> is a demo that behaves similarly to how the actual app would and it features introductory screens, authentication, support for multiple ledgers, multiple currencies and up to three linked emails, comprehensive navigation through past entries, and the ability to donwload ledger data for independent anaylysis, and more. It also has an interactive (but intentionally limited) demo walkthrough. Version 2 is an improvement on <a href="https://subjectiverealityy.github.io/expenses-tracker/">Version 1</a> and more closely matches the intended application's behaviour. I perform usability tests with people I know to observe the features that are not immediately understood by users. I have also been using a personal, deployed version of the app to record my transactions - that approach helped me find further areas for improvement as I continue making design changes to the frontend-only demo. I will continue to iterate on the design until it is ready to develop and share with the world. The final version will have offline support.
+
+Who Owes Me, an app for sellers who often sell on credit. It was designed for business owners that frequently accept pre-orders, part-payments and payments in installments. Sellers lose money each time they forget that they are being owed or forget the name of number of who to follow up with, so it was designed to help entrepreneurs like my university roommate whose business was pre-order based. She once shares that there were discrepancies between her predicted and actual revenue. Users can record completed sales and tips, see which customers still owe them money, and send WhatsApp reminders with pre-filled information. I thought about this idea while participating in my first hackathon with team members that I was paired with at AI UniPod, University of Lagos. This UI/UX prototype is in its late design stage - there are still updates to be made to the app copy and design some areas of the demo.
+
+Designed an interactive demo that showcases three example websites to the potential clients of a business that helps sellers put their offers (item names, descriptions, images and prices) on the internet, with an interface that lets visitors add items to their cart and send full orders with totals and additional information directly to the seller’s WhatsApp number. There have been several completely different directions for this idea. The first involved editing the website's content in a spreadsheet-like interface, the second and third involved making changes to the website from an editing interface, the <a href="https://subjectiverealityy.github.io/catalogue-builder/">fourth</a> let a user edit their website directly in an 'edit' mode - and all four had website previews. I decided to go with a static approach where I design and develop websites for sellers that let customers send a pre-filled message containing order information to the seller's WhatsApp number (https://subjectiverealityy.github.io/catalogue-builder/). An online product catalogue a small business can build and edit itself: adding, editing, reordering and categorising products. Customers add items to an order and send it to the business on WhatsApp. Shown with a sample fragrance and skincare shop. -->
+
+
+
+
+<!-- 
+- Added company branding, a terms of service modal, a third-party analytics integration, a 30-second advertisement, a form with a voucher code field and a terms of service checkbox, and external links to the captive portal
+- Designed and developed 2 websites -->
+
+
+<!-- Digitty Tech UI Developer 11/may/26 5/jun/26
+- Developed frontend-only routes and modals for a CRM application (React, no API integration)
+- Passed mock data objects throughout the application to test the user experience flow and ensure it was complete and working as planned
+- Translated Google Stitch designs into responsive routes for the web application
+
+Zorevia ui/ux designer 13/apr/26 26/jun/26
+- Designed over 20 screens for the Zorevia web app in Figma, made iterations based on the team's feedback and handed off the finalised designs to the mobile development team
+- Used components and variables to ensure maintainability of the Figma design
+- Designed and developed a waitlist landing page
+
+The League LLC frontend developer 29/jun/26
+- Handled frontend development for a social media application with multiple user roles
+- Implemented features in collaboration with a backend developer on a feature-by-feature basis 
+- Translated UI designs into interactive frontends and integrated APIs to connect the frontend to the backend and database -->
+
+
+
+
+<!-- a password-protected internal dashboard that displays the network and revenue stats of the company from external APIs -->
+
+ <!-- to work at FroNet, a company bringing unlimited internet access to Africans at affordable rates. I customised their captive portal, helping the company receive payments via valid voucher codes and get customers online during their expansion from hostel WiFi deployments to rural WiFi deployments. -->

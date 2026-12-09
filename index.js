@@ -1,9 +1,5 @@
-const SKILLS_HASH = "#skills";
 const EMAIL = "oge.o.onuora@gmail.com";
 
-const skillsModal = document.getElementById("skills-modal");
-const skillsModalClose = document.getElementById("skills-modal-close");
-const skillsOpenLinks = document.querySelectorAll("[data-skills-open]");
 const copyEmailButtons = document.querySelectorAll("[data-copy-email]");
 const copyStatus = document.querySelector("[data-copy-status]");
 const cardToggles = document.querySelectorAll("[data-card-toggle]");
@@ -11,52 +7,110 @@ const cardToggles = document.querySelectorAll("[data-card-toggle]");
 
 
 
-// skills modal and the #skills link
+// modals that have their own link: /#skills and /#extras
 
-function openSkillsModal() {
-  if (!skillsModal.open) skillsModal.showModal();
+function setupHashModal(modal, hash, openLinks, onOpen) {
+  function openModal() {
+    if (modal.open) return;
+    onOpen?.();
+    modal.showModal();
+  }
+
+  // click an open link: open the modal and add the hash to the URL
+  openLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (location.hash !== hash) {
+        history.pushState({ modal: hash }, "", hash);
+      }
+      openModal();
+    });
+  });
+
+  // X button and backdrop click (Escape is handled natively)
+  modal.querySelector(".modal__close").addEventListener("click", () => modal.close());
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) modal.close();
+  });
+
+  // every way of closing ends up here, so the URL stays in sync
+  modal.addEventListener("close", () => {
+    if (location.hash !== hash) return;
+
+    if (history.state?.modal === hash) {
+      history.back(); // we pushed the hash ourselves, so step back
+    } else {
+      // the visitor landed directly on the hash, so just clean the URL
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  });
+
+  // browser back/forward buttons, or the hash being edited by hand
+  window.addEventListener("popstate", () => {
+    if (location.hash === hash) {
+      openModal();
+    } else if (modal.open) {
+      modal.close();
+    }
+  });
+
+  // visiting the link directly opens the modal
+  if (location.hash === hash) openModal();
 }
 
-// click a Skills link: open the modal and add #skills to the URL
-skillsOpenLinks.forEach((link) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    if (location.hash !== SKILLS_HASH) {
-      history.pushState({ modal: "skills" }, "", SKILLS_HASH);
-    }
-    openSkillsModal();
+setupHashModal(
+  document.getElementById("skills-modal"),
+  "#skills",
+  document.querySelectorAll("[data-skills-open]"),
+);
+
+
+
+
+// "Extras" modal: Learning Resources / Fun Facts / Contact tabs
+
+const extrasModal = document.getElementById("extras-modal");
+const extrasModalBody = extrasModal.querySelector(".modal__body");
+const extrasTabs = Array.from(extrasModal.querySelectorAll('[role="tab"]'));
+
+function selectTab(selectedTab) {
+  extrasTabs.forEach((tab) => {
+    const isSelected = tab === selectedTab;
+    tab.setAttribute("aria-selected", String(isSelected));
+    tab.tabIndex = isSelected ? 0 : -1; // only the selected tab is in the Tab order
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !isSelected;
   });
+  extrasModalBody.scrollTop = 0;
+}
+
+extrasTabs.forEach((tab) => {
+  tab.addEventListener("click", () => selectTab(tab));
 });
 
-// X button and backdrop click (Escape is handled natively)
-skillsModalClose.addEventListener("click", () => skillsModal.close());
-skillsModal.addEventListener("click", (event) => {
-  if (event.target === skillsModal) skillsModal.close();
+// arrow keys, Home and End move between tabs
+extrasModal.querySelector('[role="tablist"]').addEventListener("keydown", (event) => {
+  const index = extrasTabs.indexOf(document.activeElement);
+  const last = extrasTabs.length - 1;
+  const nextIndex = {
+    ArrowRight: index === last ? 0 : index + 1,
+    ArrowLeft: index === 0 ? last : index - 1,
+    Home: 0,
+    End: last,
+  }[event.key];
+
+  if (nextIndex === undefined) return;
+  event.preventDefault();
+  selectTab(extrasTabs[nextIndex]);
+  extrasTabs[nextIndex].focus();
 });
 
-// every way of closing ends up here, so the URL stays in sync
-skillsModal.addEventListener("close", () => {
-  if (location.hash !== SKILLS_HASH) return;
-
-  if (history.state?.modal === "skills") {
-    history.back(); // we pushed #skills ourselves, so step back
-  } else {
-    // the visitor landed directly on /#skills, so just clean the URL
-    history.replaceState(null, "", location.pathname + location.search);
-  }
-});
-
-// browser back/forward buttons, or the hash being edited by hand
-window.addEventListener("popstate", () => {
-  if (location.hash === SKILLS_HASH) {
-    openSkillsModal();
-  } else if (skillsModal.open) {
-    skillsModal.close();
-  }
-});
-
-// visiting yoursite.com/#skills directly opens the modal
-if (location.hash === SKILLS_HASH) openSkillsModal();
+// always opens on Learning Resources
+setupHashModal(
+  extrasModal,
+  "#extras",
+  document.querySelectorAll("[data-extras-open]"),
+  () => selectTab(extrasTabs[0]),
+);
 
 
 
@@ -99,6 +153,30 @@ cardToggles.forEach((button) => {
     const open = card.classList.toggle("is-open");
     button.setAttribute("aria-expanded", String(open));
     label.textContent = open ? "Show less" : moreText;
+  });
+});
+
+
+
+
+// UI/UX prototype descriptions: + to open, − to close, one open at a time
+// (screen readers hear "Read more about …" and whether it is expanded)
+
+const projectToggles = document.querySelectorAll("[data-project-toggle]");
+
+function setProjectOpen(button, open) {
+  button.setAttribute("aria-expanded", String(open));
+  button.querySelector(".project__toggle-label").textContent = open ? "−" : "+";
+  document.getElementById(button.getAttribute("aria-controls")).classList.toggle("is-open", open);
+}
+
+projectToggles.forEach((button) => {
+  button.addEventListener("click", () => {
+    const opening = button.getAttribute("aria-expanded") !== "true";
+    projectToggles.forEach((other) => {
+      if (other !== button) setProjectOpen(other, false);
+    });
+    setProjectOpen(button, opening);
   });
 });
 
