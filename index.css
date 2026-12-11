@@ -924,10 +924,10 @@ html:not(.js) .project__list:has(.project__description) {
   gap: 16px;
 }
 
-/* +/− button, then the prototype link. A long link name wraps beside the button instead of dropping under it */
+/* caret button, then the prototype link. A long link name wraps beside the button instead of dropping under it */
 .project__heading {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   column-gap: 4px;
 }
 
@@ -936,18 +936,16 @@ html:not(.js) .project__list:has(.project__description) {
 }
 
 .js .project__toggle {
-  min-width: 20px; /* bigger than the + itself, so it's still easy to tap */
+  min-width: 20px; /* bigger than the caret itself, so it's still easy to tap */
+  height: 1.7em; /* one line of the link text, so the caret sits level with its first line */
   min-height: 24px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  justify-content: flex-start; /* + lines up with the left edge of the text above */
+  justify-content: flex-start; /* caret lines up with the left edge of the text above */
   padding: 0;
   color: #a1a1aa;
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 500;
-  white-space: nowrap;
+  font-size: inherit; /* same size as the link, so 1.7em matches its line height */
   background: none;
   border: 0;
   cursor: pointer;
@@ -962,6 +960,21 @@ html:not(.js) .project__list:has(.project__description) {
   outline: 2px solid #ffffff;
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* caret: points right when closed, turns to point down when open */
+.project__toggle-chevron {
+  width: 6px;
+  height: 6px;
+  margin-left: 1px; /* the turned square pokes out a little, so this keeps it inside the left edge */
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.25s ease;
+}
+
+.project__toggle[aria-expanded="true"] .project__toggle-chevron {
+  transform: rotate(45deg);
 }
 
 /* closed description: no height, faded out, and skipped by keyboard and screen readers */

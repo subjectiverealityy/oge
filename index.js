@@ -159,14 +159,13 @@ cardToggles.forEach((button) => {
 
 
 
-// UI/UX prototype descriptions: + to open, − to close, one open at a time
-// (screen readers hear "Read more about …" and whether it is expanded)
+// UI/UX prototype descriptions: caret buttons, one open at a time (the first starts open in the HTML)
+// (screen readers hear "Read more about …" and whether it is expanded; the caret turns via CSS)
 
 const projectToggles = document.querySelectorAll("[data-project-toggle]");
 
 function setProjectOpen(button, open) {
   button.setAttribute("aria-expanded", String(open));
-  button.querySelector(".project__toggle-label").textContent = open ? "−" : "+";
   document.getElementById(button.getAttribute("aria-controls")).classList.toggle("is-open", open);
 }
 
